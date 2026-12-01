@@ -96,3 +96,38 @@ loudness = -16
 "SIMs"    = "sims"
 "eSIM"    = "ee sim"
 "PAN"     = "pan"
+# A+ networking terms (episodes 004 to 008).
+# A bare "A" is read as the word "uh", but "eh" says the letter, so the
+# DNS record names, 802.11 suffixes and acronyms ending in A use "eh".
+# (So write "A record" only for the DNS record, never for "a record of".)
+"A record"  = "eh record"
+"A records" = "eh records"
+"AAAA"      = "quad eh"
+"quad A"    = "quad eh"
+"APIPA"     = "eh pippa"
+"OFDMA"     = "O F D M eh"
+"802.11a"   = "eight oh two dot eleven eh"
+"802.11b"   = "eight oh two dot eleven B"
+"802.11g"   = "eight oh two dot eleven G"
+"802.11n"   = "eight oh two dot eleven N"
+"802.11ac"  = "eight oh two dot eleven eh C"
+"802.11ax"  = "eight oh two dot eleven eh X"   # not "axe"
+"802.11be"  = "eight oh two dot eleven B E"
+# Piper spells these mid-sentence but says them as words before a comma
+# ("SYN," = "sin", "UTM," = "uttum"), so pick one and use it everywhere:
+"SYN"       = "sin"
+"ACK"       = "ack"
+"SYN-ACK"   = "sin ack"
+"POP3"      = "pop three"
+"NAS"       = "nass"
+"UTM"       = "U T M"
+# Read as words: "RFID" = "arfid", "IoT" = "ee-oh T", "IMAP" = "ih-map".
+"RFID"      = "R F I D"
+"IoT"       = "I O T"
+"IMAP"      = "eye map"
+"MU-MIMO"   = "M U mimo"
+# Commands and names Piper reads oddly.
+"IEEE"      = "I triple E"
+"ipconfig"  = "I P config"
+"flushdns"  = "flush D N S"
+"Microsoft 365" = "Microsoft three sixty five"   # not "three hundred sixty five"

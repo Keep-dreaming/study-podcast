@@ -9,9 +9,11 @@ The percentage after each domain is its share of that exam. The numbers
 in brackets at the end of each line are the official objectives it
 covers.
 
-## Foundation
-
-- [x] 001 The OSI model, layer by layer ([script](episodes/001-osi-model.txt))
+The headings also name the episodes. An episode's number puts it under
+an exam (`##`) and a domain (`###`), and the feed and web page show its
+title as "Core 1 · Networking · 004 Title". The text in brackets after a
+heading isn't part of the name. So renaming a heading here renames its
+episodes; there's no need to type the exam or domain in a script.
 
 ## Core 1 (220-1201)
 
@@ -22,11 +24,11 @@ covers.
 
 ### Networking (23%)
 
-- [ ] 004 TCP and UDP ports and protocols to memorize [2.1]
-- [ ] 005 Wireless: 802.11 standards, 2.4/5/6 GHz bands, channels, Wi-Fi 6/6E/7, Bluetooth, RFID, NFC [2.2]
-- [ ] 006 Server roles: DNS, DHCP, file share, print, mail, syslog, web, AAA, database, NTP [2.3]
-- [ ] 007 Other networked hosts: spam gateways, UTM, load balancers, proxy servers, SCADA, IoT [2.3]
-- [ ] 008 DNS records (A, AAAA, CNAME, MX, TXT with SPF, DKIM, DMARC) and DHCP leases, scopes, reservations and exclusions [2.4]
+- [x] 004 TCP and UDP ports and protocols to memorize [2.1] ([script](episodes/004-ports-and-protocols.txt))
+- [x] 005 Wireless: 802.11 standards, 2.4/5/6 GHz bands, channels, Wi-Fi 6/6E/7, Bluetooth, RFID, NFC [2.2] ([script](episodes/005-wireless-networking.txt))
+- [x] 006 Server roles: DNS, DHCP, file share, print, mail, syslog, web, AAA, database, NTP [2.3] ([script](episodes/006-server-roles.txt))
+- [x] 007 Other networked hosts: spam gateways, UTM, load balancers, proxy servers, SCADA, IoT [2.3] ([script](episodes/007-networked-hosts.txt))
+- [x] 008 DNS records (A, AAAA, CNAME, MX, TXT with SPF, DKIM, DMARC) and DHCP leases, scopes, reservations and exclusions [2.4] ([script](episodes/008-dns-and-dhcp.txt))
 - [ ] 009 VLANs and VPNs [2.4]
 - [ ] 010 Network hardware: switches, routers, APs, PoE, firewalls, patch panels, ONT, cable modem, DSL, NICs [2.5]
 - [ ] 011 IPv4 and IPv6 addressing: public, private, APIPA, static vs dynamic, subnet mask, gateway, SOHO configuration [2.6]

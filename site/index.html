@@ -8,6 +8,10 @@
   one with an audio player. So there is only ONE source of truth, the
   feed, and this page never needs rebuilding by hand.
 
+  Episodes are grouped by exam, then domain (each feed item's
+  <category>, e.g. "Core 1/Networking", which comes from curriculum.md),
+  in episode-number order, so the page reads like the course outline.
+
   To preview locally, after running scripts/build_site.py:
       python3 -m http.server --directory _site 8000
   then open http://localhost:8000 (opening the file directly won't work,
@@ -59,7 +63,13 @@
     }
     .subscribe .button.antennapod { margin-top: 12px; }
     .hint { color: var(--muted); font-size: .875rem; margin: 10px 0 0; }
-    .episode h3 { font-size: 1.1rem; margin: 0 0 2px; line-height: 1.3; }
+    .toc { font-size: .9rem; }
+    .toc p { margin: 0 0 4px; }
+    .toc p:last-child { margin-bottom: 0; }
+    .toc a { color: var(--accent); }
+    .exam > h2 { font-size: 1.4rem; margin: 32px 0 4px; }
+    .domain > h3 { font-size: 1.1rem; margin: 20px 0 10px; color: var(--muted); }
+    .episode h4 { font-size: 1.1rem; margin: 0 0 2px; line-height: 1.3; }
     .meta { color: var(--muted); font-size: .875rem; margin: 0 0 8px; }
     .episode p.desc { margin: 0 0 12px; }
     audio { width: 100%; }
@@ -129,13 +139,64 @@
       return h ? `${h} h ${m} min` : `${m} min`;
     }
 
+    function plural(n) {
+      return n === 1 ? "1 episode" : `${n} episodes`;
+    }
+
+    function slugify(text) {
+      return text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    }
+
+    // One feed <item> -> the fields the page needs.
+    function readItem(item) {
+      const ITUNES = "http://www.itunes.com/dtds/podcast-1.0.dtd";
+      const title = item.querySelector("title")?.textContent || "";
+      // "Core 1/Networking": the exam, then the domain.
+      const category = item.querySelector("category")?.textContent || "";
+      const cut = category.indexOf("/");
+      const exam = cut < 0 ? category : category.slice(0, cut);
+      const domain = cut < 0 ? "" : category.slice(cut + 1);
+      // The title repeats them ("Core 1 · Networking · 004 Title"), but the
+      // headings already say that, so the card shows only "004 Title".
+      const prefix = [exam, domain].filter(Boolean).map((p) => p + " · ").join("");
+      const link = item.querySelector("link")?.textContent || "";
+      return {
+        exam, domain,
+        title: prefix && title.startsWith(prefix) ? title.slice(prefix.length) : title,
+        number: Number(item.getElementsByTagNameNS(ITUNES, "episode")[0]?.textContent) || 0,
+        id: decodeURIComponent(link.split("#")[1] || ""),
+        date: new Date(item.querySelector("pubDate")?.textContent),
+        duration: item.getElementsByTagNameNS(ITUNES, "duration")[0]?.textContent,
+        description: item.querySelector("description")?.textContent,
+        audio: item.querySelector("enclosure")?.getAttribute("url"),
+      };
+    }
+
+    function card(item) {
+      const node = el("article", null, "card episode");
+      node.id = item.id;
+      node.append(el("h4", item.title));
+      const meta = [
+        item.date.toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }),
+        prettyDuration(item.duration),
+      ].filter(Boolean).join(" · ");
+      node.append(el("p", meta, "meta"));
+      if (item.description) node.append(el("p", item.description, "desc"));
+
+      const audio = document.createElement("audio");
+      audio.controls = true;
+      audio.preload = "none"; // don't download until you press play
+      audio.src = item.audio;
+      node.append(audio);
+      return node;
+    }
+
     async function loadEpisodes() {
       const list = document.getElementById("episodes");
       try {
         const response = await fetch("feed.xml", { cache: "no-cache" });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const xml = new DOMParser().parseFromString(await response.text(), "application/xml");
-        const ITUNES = "http://www.itunes.com/dtds/podcast-1.0.dtd";
         const channel = xml.querySelector("channel");
 
         const title = channel.querySelector(":scope > title")?.textContent || "Study Podcast";
@@ -144,37 +205,52 @@
         document.getElementById("description").textContent =
           channel.querySelector(":scope > description")?.textContent || "";
 
-        const items = [...xml.querySelectorAll("item")];
+        const items = [...xml.querySelectorAll("item")].map(readItem);
         list.replaceChildren();
         if (items.length === 0) {
           list.append(el("p", "No episodes yet. Add a script to the episodes/ folder.", "status"));
           return;
         }
 
+        // Course order: by episode number. Episodes without one go last, newest first.
+        items.sort((a, b) => (a.number || Infinity) - (b.number || Infinity) || b.date - a.date);
+
+        // exam -> domain -> episodes, in the order they first appear.
+        const exams = new Map();
         for (const item of items) {
-          const enclosure = item.querySelector("enclosure");
-          const link = item.querySelector("link")?.textContent || "";
-          const date = new Date(item.querySelector("pubDate")?.textContent);
-          const duration = item.getElementsByTagNameNS(ITUNES, "duration")[0]?.textContent;
-
-          const card = el("article", null, "card episode");
-          card.id = decodeURIComponent(link.split("#")[1] || "");
-          card.append(el("h3", item.querySelector("title")?.textContent));
-          const meta = [
-            date.toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }),
-            prettyDuration(duration),
-          ].filter(Boolean).join(" · ");
-          card.append(el("p", meta, "meta"));
-          const description = item.querySelector("description")?.textContent;
-          if (description) card.append(el("p", description, "desc"));
-
-          const audio = document.createElement("audio");
-          audio.controls = true;
-          audio.preload = "none"; // don't download until you press play
-          audio.src = enclosure?.getAttribute("url");
-          card.append(audio);
-          list.append(card);
+          if (!exams.has(item.exam)) exams.set(item.exam, new Map());
+          const domains = exams.get(item.exam);
+          if (!domains.has(item.domain)) domains.set(item.domain, []);
+          domains.get(item.domain).push(item);
         }
+
+        const toc = el("nav", null, "card toc");
+        toc.setAttribute("aria-label", "Sections");
+        for (const [exam, domains] of exams) {
+          const section = el("section", null, "exam");
+          section.append(el("h2", exam || "Other episodes"));
+          const line = el("p");
+          if (exam) line.append(el("b", exam), ": ");
+          for (const [domain, episodes] of domains) {
+            const part = el("section", null, "domain");
+            part.id = slugify(`${exam} ${domain}`) || "other";
+            if (domain) part.append(el("h3", `${domain} · ${plural(episodes.length)}`));
+            for (const item of episodes) part.append(card(item));
+            section.append(part);
+
+            const link = el("a", domain || exam || "Other episodes");
+            link.href = "#" + part.id;
+            if (line.querySelector("a")) line.append(" · ");
+            line.append(link);
+          }
+          toc.append(line);
+          list.append(section);
+        }
+        if (toc.querySelectorAll("a").length > 1) list.prepend(toc);
+
+        // The feed links to #<episode>; that card only exists now.
+        const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (target) target.scrollIntoView();
       } catch (error) {
         list.replaceChildren(el("p", `Could not load feed.xml (${error.message}).`, "status"));
       }

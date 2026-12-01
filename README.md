@@ -6,7 +6,7 @@ feed you can subscribe to in AntennaPod.
 
 ```mermaid
 flowchart LR
-    A["You add<br>episodes/002-topic.txt"] -->|git push| B["GitHub Action<br>(publish.yml)"]
+    A["You add<br>episodes/009-topic.txt"] -->|git push| B["GitHub Action<br>(publish.yml)"]
     B --> C["Piper speaks it<br>→ WAV"]
     C --> D["ffmpeg<br>→ MP3"]
     D --> E["MP3 committed to<br>audio/"]
@@ -54,8 +54,8 @@ it for you, because that needs admin rights on the repository.)
 3. Get the workflow onto `main` (merge the branch or pull request that
    adds these files). Every push to `main` starts the workflow.
 4. Open the **Actions** tab and watch the **Publish podcast** run. The
-   first run takes about 4 minutes: it downloads the voice and records
-   episode 001. Later runs that only change text take about 30 seconds.
+   first run takes a few minutes: it downloads the voice and records
+   the episodes. Later runs that only change text take about 30 seconds.
 
 If a run fails before step 3 was done (Pages not enabled yet), open the
 failed run and click **Re-run all jobs**.
@@ -93,7 +93,7 @@ the first twenty four bits are the network part.
 
 | Header field  | Required | Notes |
 |---------------|----------|-------|
-| `title`       | yes      | Episode title in the podcast app. |
+| `title`       | yes      | Episode title. The exam, domain and number are added for you (see below). |
 | `description` | no       | Shown under the title. |
 | `date`        | yes      | `YYYY-MM-DD` (or `YYYY-MM-DD HH:MM`). Sets the order: newest first. |
 
@@ -104,11 +104,22 @@ Rules for the text below the `---` line:
 * **`[pause]`** inserts 3 seconds of silence; **`[pause 6]`** inserts 6
   seconds. Put it anywhere. Great for quizzes.
 * **File name = episode ID.** Use lowercase letters, numbers and hyphens,
-  e.g. `002-subnetting.txt`. A number at the front keeps them in order.
-  Don't rename a file after it's published: podcast apps would see it as
-  a new episode.
+  e.g. `011-subnetting.txt`. Start with the episode's number from
+  `curriculum.md`. Don't rename a file after it's published: podcast apps
+  would see it as a new episode.
 * **Drafts:** keep unfinished scripts outside `episodes/` (a `drafts/`
   folder, say). Only `episodes/*.txt` is published.
+
+**Exam and domain come from `curriculum.md`.** The number at the start
+of the file name is looked up there: the `##` heading above that line
+is the exam and the `###` heading the domain (without the part in
+brackets). So `011-subnetting.txt` with the title above shows up as
+**Core 1 · Networking · 011 Subnetting Basics** in the podcast app, and
+under *Core 1* → *Networking* on the web page. Don't type the exam or
+domain in the script. A number that isn't in `curriculum.md` just gets
+its plain title (the build prints a warning). Titles and headings can
+change any time: apps recognise an episode by its file name, so that
+only renames it.
 
 **Writing for the ear:** short sentences. Say what's coming ("Part two.
 Remembering the layers."). Recap after each section. Write numbers the way
@@ -119,7 +130,7 @@ minute of audio.
 ### Option A: on github.com (no git needed)
 
 1. Open the `episodes/` folder → **Add file** → **Create new file**.
-2. Name it, e.g. `002-subnetting.txt`, and paste your script.
+2. Name it, e.g. `011-subnetting.txt`, and paste your script.
 3. Click **Commit changes…** → keep **Commit directly to the `main`
    branch** → **Commit changes**.
 4. Watch the **Actions** tab. When the run is green, the episode is live.
@@ -134,11 +145,11 @@ Always pull first: the workflow adds MP3 files to the repo, so your copy
 is usually one commit behind. Then add your script and push:
 
 ```bash
-git add episodes/002-subnetting.txt
+git add episodes/011-subnetting.txt
 ```
 
 ```bash
-git commit -m "Add episode 002: subnetting"
+git commit -m "Add episode 011: subnetting"
 ```
 
 ```bash
@@ -184,7 +195,10 @@ whole-word and case-sensitive. Tip: plurals of acronyms often need their
 own entry (`"NICs" = "nicks"`). Also check acronyms at the **end** of a
 sentence or clause: Piper may read them as a word there even when they
 sound fine mid-sentence ("or ESD." came out as "ezd"), so spell those out
-(`"ESD" = "E S D"`).
+(`"ESD" = "E S D"`). A bare letter "A" is read as the word "uh", so write
+the letter as "eh" (`"AAAA" = "quad eh"`). A replacement that starts a
+sentence gets a capital letter automatically, so Piper still hears the
+sentence break.
 
 ## 6. Re-record an episode
 
@@ -197,11 +211,11 @@ git pull
 ```
 
 ```bash
-git rm audio/001-osi-model.mp3
+git rm audio/002-laptop-hardware.mp3
 ```
 
 ```bash
-git commit -m "Re-record episode 001"
+git commit -m "Re-record episode 002"
 ```
 
 ```bash
@@ -215,17 +229,19 @@ git push
 ```text
 study-podcast/
 ├── .github/workflows/publish.yml   the automation (GitHub Action)
-├── curriculum.md                   episode plan (A+ Core 1, Core 2) as a checklist
+├── curriculum.md                   episode plan (A+ Core 1, Core 2) as a checklist;
+│                                   its headings set each episode's exam and domain
 ├── episodes/                       your scripts, one .txt per episode
-│   ├── 001-osi-model.txt
 │   ├── 002-laptop-hardware.txt
-│   └── 003-mobile-connectivity.txt
+│   ├── 003-mobile-connectivity.txt
+│   ├── 004-ports-and-protocols.txt
+│   └── …
 ├── audio/                          MP3s, created by the workflow (don't edit)
 ├── site/
 │   ├── index.html                  the web player page
 │   └── cover.png                   podcast artwork (1400×1400)
 ├── scripts/
-│   ├── common.py                   shared code: reads config + scripts
+│   ├── common.py                   shared code: reads config, scripts, curriculum
 │   ├── make_audio.py               script text → WAV → MP3
 │   └── build_site.py               builds _site/ and feed.xml
 ├── podcast.toml                    ALL settings: title, voice, pauses…
@@ -239,6 +255,9 @@ study-podcast/
   the next section for a walkthrough.
 * **`episodes/*.txt`**: your episode scripts. The only folder you
   normally touch.
+* **`curriculum.md`**: the episode plan, as a checklist in exam order.
+  Its `##` (exam) and `###` (domain) headings also name the episodes:
+  see [Add an episode](#3-add-an-episode).
 * **`audio/*.mp3`**: one MP3 per script, with the same name. The
   workflow commits these. *Why keep them in the repo?* So the workflow
   can tell which scripts are already recorded (it only records missing
@@ -251,8 +270,9 @@ study-podcast/
   loudness, and pronunciation fixes. TOML is a simple `key = value`
   format.
 * **`scripts/common.py`**: reads `podcast.toml`, parses each script's
-  header, and splits text into paragraphs and `[pause]` markers. Shared
-  by the other two scripts so the rules live in one place.
+  header, looks up its exam and domain in `curriculum.md`, and splits
+  text into paragraphs and `[pause]` markers. Shared by the other two
+  scripts so the rules live in one place.
 * **`scripts/make_audio.py`**: for each script without an MP3: Piper
   speaks it paragraph by paragraph into one WAV file (adding silence
   between sentences and paragraphs), then ffmpeg converts it to a mono MP3
@@ -260,12 +280,17 @@ study-podcast/
   `--check` it only lists what's missing.
 * **`scripts/build_site.py`**: creates `_site/` with `index.html`,
   `cover.png`, the MP3s, and generates **`feed.xml`**, the podcast RSS
-  feed. Each episode is an `<item>` with title, description, publication
-  date, duration, and an `<enclosure>` tag (the MP3's URL, size and
-  type), which is what tells podcast apps where the audio is.
+  feed. Each episode is an `<item>` with title ("Core 1 · Networking ·
+  004 …"), description, publication date, duration, its exam and domain
+  as a `<category>`, its number as `<itunes:episode>`, and an
+  `<enclosure>` tag (the MP3's URL, size and type), which is what tells
+  podcast apps where the audio is. The `<guid>` comes from the file name
+  only, so new titles never make apps see a new episode.
 * **`site/index.html`**: the backup web player. It contains no episode
   data itself: in your browser it loads `feed.xml` and shows each
-  episode with an audio player. One source of truth: the feed.
+  episode with an audio player, grouped under exam and domain headings,
+  in episode order, with links to each section at the top. One source
+  of truth: the feed.
 * **`requirements.txt`**: `piper-tts==1.8.0`, the maintained Piper
   project ([OHF-Voice/piper1-gpl](https://github.com/OHF-Voice/piper1-gpl)).
   Pinned so a new release can't silently change your audio.

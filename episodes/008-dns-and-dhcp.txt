@@ -1,0 +1,149 @@
+title: DNS Records and DHCP Scopes, Leases, Reservations and Exclusions
+description: A 15-minute listening guide for CompTIA A+ Core 1 (220-1201), objective 2.4, part one. How a DNS lookup is cached; the A, AAAA, CNAME, MX and TXT records, with SPF, DKIM and DMARC for email; and DHCP scopes, exclusions, leases and reservations. Ends with a 5-question spoken quiz with exam-style scenarios.
+date: 2026-12-01 12:08
+---
+Hello, and welcome back to Study Podcast. This is the seventh episode in our CompTIA A+ series, for the Core 1 exam.
+
+Over the last few episodes, we met DNS and DHCP, first as ports, then as servers. Today, we look inside them. The records a DNS server holds, and the settings that control what a DHCP server hands out.
+
+Here's the plan. First, how a DNS lookup works. Second, A records and AAAA records. Third, CNAME and MX records. Fourth, TXT records, and three email security records, SPF, DKIM, and DMARC. Fifth, DHCP scopes and exclusions. Sixth, DHCP leases and reservations. And finally, a five question quiz.
+
+You don't need to take notes. Just listen. Every section ends with a short recap.
+
+[pause 1]
+
+Part one. How a DNS lookup works.
+
+A domain's records live in a zone, on its authoritative DNS servers. Your computer asks its own DNS server for a record. If that server doesn't know the answer, it asks the domain's authoritative servers, and passes the answer back.
+
+Every record has a time to live, or TTL, in seconds. That's how long other DNS servers, and your computer, may keep a copy in their cache. Caching makes DNS fast. But it explains a common support call. Someone changes a DNS record, and some users still reach the old address for a while. They're using a cached copy, which expires only when its time to live runs out. On Windows, you can clear the local copy with ipconfig slash flushdns.
+
+The exam names five record types. A records, AAAA records, CNAME, MX, and TXT.
+
+Recap of part one. A domain's records live in a zone, on its authoritative servers. Answers are cached for the record's time to live. That's why a changed record can take a while to reach everyone.
+
+[pause 1]
+
+Part two. A records and AAAA records.
+
+An A record, or address record, links a name to an IPv4 address. For example, it might say that www dot example dot com is at two oh three dot zero dot one thirteen dot ten.
+
+A AAAA record, said quad A, does the same for an IPv6 address. Why four? Because an IPv6 address is a hundred and twenty eight bits long. That's four times as long as an IPv4 address, which is thirty two bits.
+
+Many names have both an A record and a AAAA record, and each device uses whichever kind of address it can reach. A name can also have several A records, pointing to several servers, which spreads the visitors between them.
+
+When a name points to the wrong server, or doesn't resolve at all, check the A records and AAAA records first.
+
+Recap of part two. An A record links a name to an IPv4 address. A AAAA record links a name to an IPv6 address, which is four times as long.
+
+[pause 1]
+
+Part three. CNAME and MX records.
+
+A CNAME record, short for canonical name, is an alias. It points one name to another name. For example, shop dot example dot com might be a CNAME for the name of the company's online store provider. If the provider changes its IP address, nothing breaks, because the CNAME follows the name. One rule to remember. A CNAME always points to a name, never to an IP address.
+
+An MX record, short for mail exchanger, tells the world which servers receive email for a domain. When someone sends a message to an address at example dot com, their mail server looks up the MX records for example dot com, and delivers the message there.
+
+MX records have a priority number, and the lowest number is tried first. So a domain might list its main mail server with priority ten, and a backup with priority twenty. Like a CNAME, an MX record points to a name, which has its own A record.
+
+A typical scenario. A company moves its email to a cloud provider. But new messages keep arriving at the old server. The fix? Update the MX records, to point at the new provider.
+
+Recap of part three. A CNAME is an alias, pointing one name to another name. An MX record says which servers receive a domain's email, and the lowest priority number is tried first. When mail goes to the wrong place, check the MX records.
+
+[pause 1]
+
+Part four. TXT records, and email security.
+
+A TXT record holds text. Any text the domain owner wants to publish. It has two big uses.
+
+The first is proving you own a domain. A cloud service might say, add a TXT record with this code. Then it checks DNS. Only the domain's real owner could have added it.
+
+The second use is fighting email spoofing. In plain email, anyone can put any sender address on a message. So criminals send phishing mail that seems to come from your bank, or your boss. Three records, all stored as TXT records, help receiving mail servers spot the fakes.
+
+SPF, the sender policy framework, is a list of the mail servers allowed to send email for the domain. If a message claims to be from example dot com, but comes from a server that isn't on the list, it fails the SPF check.
+
+DKIM, short for domain keys identified mail, adds a digital signature. The sending server signs each message with a private key. The matching public key is published in a TXT record. The receiving server uses it to check the signature. A valid signature proves the message really came from the domain, and wasn't changed on the way.
+
+DMARC, which stands for domain based message authentication, reporting, and conformance, is the policy on top. It tells receiving servers what to do with a message that fails the checks. There are three choices. None, which only monitors. Quarantine, which sends the message to the spam folder. And reject, which refuses it. DMARC also asks receivers to send reports back to the domain owner, so they can see who's sending mail in their name.
+
+Here's how to remember them. SPF says who may send. DKIM signs the message. DMARC decides what happens when the checks fail, and reports back.
+
+And a scenario. A company starts sending its newsletter through an outside email marketing service. Suddenly, the newsletters land in spam. Why? The marketing service's servers aren't in the company's SPF record. Add them, and set up DKIM signing for the service too.
+
+Recap of part four. TXT records hold text, used to prove domain ownership, and to secure email. SPF lists the allowed sending servers. DKIM signs messages, with the public key in DNS. And DMARC tells receivers what to do when the checks fail, none, quarantine, or reject, and sends reports.
+
+[pause 1]
+
+Part five. DHCP scopes and exclusions.
+
+Now, DHCP. A scope is the range of IP addresses a DHCP server may hand out on one network. For example, from one ninety two dot one sixty eight dot one dot one hundred, to one ninety two dot one sixty eight dot one dot two hundred.
+
+A scope holds more than addresses. It also holds the options that go with them, like the subnet mask, the default gateway, and the DNS servers. Change the DNS server in the scope, and every client picks up the change the next time it renews.
+
+Some devices need fixed addresses, like servers, printers, and routers. They're often given a static address, typed in on the device itself. But if a static address falls inside the scope, the DHCP server might hand it to another device too. That's an IP address conflict.
+
+The fix is an exclusion. An exclusion is an address, or a range of addresses, inside the scope, that the DHCP server will never hand out. So you exclude the addresses that are set by hand.
+
+And when a scope runs out of addresses, new devices get no answer from DHCP. Windows computers then give themselves an APIPA address, starting with one sixty nine dot two five four, and can't reach anything beyond the local network. We'll cover APIPA in episode eleven. The fix is a larger scope, or shorter leases. Which brings us to leases.
+
+Recap of part five. A scope is the range of addresses a DHCP server hands out, plus options like the gateway and DNS servers. An exclusion keeps addresses in the scope from being handed out, usually because devices use them as static addresses.
+
+[pause 1]
+
+Part six. DHCP leases and reservations.
+
+DHCP doesn't give an address away forever. It lends it, for a set time. That's called a lease. A lease might last an hour, a day, or eight days.
+
+A client tries to renew its lease when half the lease time has passed. If it's still on the network, the server renews it, and the client keeps the same address. If the device leaves, and the lease runs out, the address goes back into the pool for someone else.
+
+Choosing a lease length is a trade off. In an office where the same desktops connect every day, long leases are fine. But think of a coffee shop's guest Wi-Fi, where hundreds of phones come and go every day. With long leases, addresses stay tied up by phones that left hours ago, and the scope runs out. So guest networks use short leases, like an hour or two.
+
+Finally, reservations. A reservation tells the DHCP server to always give the same IP address to one particular device. It recognizes the device by its MAC address, the hardware address of its network card. The device still uses DHCP, but it always gets the same address.
+
+Reservations are great for printers. Everyone's computer can find the printer at a fixed address. But you still manage it centrally, on the DHCP server, instead of typing settings into the printer. And if the network changes, the printer picks up the new gateway and DNS servers automatically.
+
+Don't mix up exclusions and reservations. An exclusion means, never hand out this address, because a device sets it by hand. A reservation means, always hand out this address, to this one device.
+
+Recap of part six. A lease lends an address for a set time, and clients renew at the halfway point. Use short leases where devices come and go. A reservation always gives the same address to one MAC address. And an exclusion keeps an address out of DHCP completely.
+
+[pause 1]
+
+And now, quiz time. Five questions, in the style of the exam. After each question, I'll pause for a few seconds, so you can answer. Then I'll give you the answer. If you need more time, just pause the episode.
+
+Question one. A company moves its email to a cloud provider. A week later, new messages are still arriving at the old mail server. Which DNS records should be updated?
+
+[pause 8]
+
+The answer. The MX records, or mail exchanger records. They tell other mail servers where to deliver email for the domain.
+
+Question two. A company's newsletter, sent through an outside marketing service, keeps landing in recipients' spam folders. Reports show the messages fail the check of allowed senders. Which record lists the servers allowed to send email for a domain, and which type of DNS record holds it?
+
+[pause 8]
+
+The answer. SPF, the sender policy framework, published in a TXT record. Add the marketing service's servers to it.
+
+Question three. An administrator wants a network printer to always have the same IP address, but wants to manage that address on the DHCP server, not on the printer. What should they create?
+
+[pause 8]
+
+The answer. A DHCP reservation, which links the printer's MAC address to that IP address.
+
+Question four. A file server has the static address one ninety two dot one sixty eight dot one dot fifty, typed in by hand. The DHCP scope runs from dot ten to dot two hundred. Every so often, a laptop gets the same address, and the server drops off the network. What's the fix?
+
+[pause 8]
+
+The answer. Add an exclusion for dot fifty to the DHCP scope, so the server never hands it out. Or move the file server to an address outside the scope.
+
+Question five. A coffee shop's guest Wi-Fi stops working for new customers every afternoon. Their phones show an address starting with one sixty nine dot two five four. The scope has two hundred addresses, and the lease time is eight days. What should be changed?
+
+[pause 8]
+
+The answer. Shorten the lease time, to an hour or two, so addresses from phones that have left go back into the pool. A larger scope would help too.
+
+That's the quiz. If you missed any, replay that part of the episode. Repetition is how this sticks.
+
+One last recap of the whole episode. DNS answers are cached for the record's time to live. An A record points a name to an IPv4 address, and a AAAA record points it to an IPv6 address. A CNAME is an alias for another name. MX records say where a domain's email goes, lowest priority number first. TXT records hold text, including SPF, which lists the allowed senders, DKIM, which signs messages, and DMARC, which says what to do when the checks fail. On the DHCP side, a scope is a range of addresses, plus options. Exclusions are never handed out. Leases lend addresses for a set time. And reservations always give one device the same address.
+
+Next time, the rest of this objective. VLANs and VPNs.
+
+Thanks for listening, and good luck with your studies. See you in the next episode.

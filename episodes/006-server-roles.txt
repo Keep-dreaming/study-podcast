@@ -1,0 +1,135 @@
+title: Server Roles: DNS, DHCP, File, Print, Mail, Web and More
+description: A 15-minute listening guide for CompTIA A+ Core 1 (220-1201), objective 2.3, part one. What each server role does, and how to spot it in a scenario: DNS and DHCP servers, file and print servers, mail and web servers, database servers, AAA servers, syslog and NTP. Ends with a 5-question spoken quiz with exam-style scenarios.
+date: 2026-12-01 12:06
+---
+Hello, and welcome back to Study Podcast. This is the fifth episode in our CompTIA A+ series, for the Core 1 exam.
+
+So far in networking, we've learned the ports, and the wireless standards. Today, we look at what's on the other end of the connection. The servers, and the jobs they do.
+
+Here's the plan. First, what a server role is. Then the roles themselves, two at a time. DNS and DHCP. File and print servers. Mail and web servers. Database and AAA servers. And finally, syslog and NTP. Then, as always, a five question quiz.
+
+You don't need to take notes. Just listen. Every section ends with a short recap.
+
+[pause 1]
+
+Part one. What a server role is.
+
+A server is a computer that provides a service to other computers, called clients. A role is the job it does. One server can hold several roles at once. In a small office, a single machine might be the file server, the print server, and the DNS server. In a big company, one role might be spread over many servers.
+
+And a server isn't always a big box in a rack. It can be a virtual machine, a cloud service, or a small device. Your home router, for example, is a DHCP server and a DNS server, all by itself.
+
+On a Windows server, you add roles with a tool called Server Manager. On Linux, you install the software for each one.
+
+On the exam, roles appear as scenarios. A business describes a need, and you pick the server that meets it. So for each role, listen for the problem it solves.
+
+Recap of part one. A server provides services to clients, and a role is the job it does. One server can hold many roles. And on the exam, match the need to the role.
+
+[pause 1]
+
+Part two. DNS and DHCP servers.
+
+A DNS server answers name lookups. A client asks, what's the IP address of example dot com? And the DNS server answers, on port fifty three.
+
+No single DNS server knows every name. DNS is a hierarchy. At the top are the root servers. Below them are the servers for each top level domain, like dot com, or dot org. And below those are each organization's own authoritative servers, which hold the real answers for its names. The DNS server your computer asks, at your company or your internet provider, walks that hierarchy for you. Then it caches the answer, so the next lookup is instant.
+
+At home, the router usually passes lookups on to the internet provider's DNS servers. Some people use public DNS servers instead, like Google's, at eight dot eight dot eight dot eight, or Cloudflare's, at one dot one dot one dot one.
+
+Companies also run internal DNS servers, for names that only exist inside the network. In a Windows domain, the domain controllers usually do this job, and computers need it to find them.
+
+A DHCP server hands out network settings automatically. An IP address, a subnet mask, a default gateway, and the DNS servers to use. It works over UDP, on ports sixty seven and sixty eight. Without DHCP, someone would have to type these settings into every device by hand. And sooner or later, two devices would get the same address.
+
+The exchange has four steps, known as DORA. Discover, where the client calls out for a DHCP server. Offer, where a server offers an address. Request, where the client asks for that address. And acknowledge, where the server confirms it. We'll look at DNS records, and DHCP settings, in detail in episode eight.
+
+Recap of part two. A DNS server turns names into IP addresses, using a hierarchy, and caches the answers. A DHCP server hands out IP settings automatically, in four steps. Discover, offer, request, acknowledge.
+
+[pause 1]
+
+Part three. File servers and print servers.
+
+A file server stores files in one central place, and shares them over the network. Users open shared folders, or mapped drives, instead of keeping copies on their own computers. On Windows networks, this uses SMB, on port four four five.
+
+Why centralize? Three reasons. Everyone works on the same copy, not ten different versions. Permissions control who can read or change each folder. And backups are easy, because there's one place to back up, instead of every desktop. A small business might use a NAS, short for network attached storage. That's a small box full of drives that does one job, sharing files.
+
+A print server manages shared printers. Users send their print jobs to the print server. It queues them, and sends them to the printer one at a time. And it gives the administrator one place to manage printing. Install drivers once, for everyone. See and cancel stuck jobs. And control who may print. The print server can be a Windows server, or it can be built into the printer itself. We'll cover printer setup and sharing in the hardware episodes.
+
+Recap of part three. A file server keeps shared files in one place, with permissions, and easy backups. A NAS is a small, dedicated file server. A print server queues print jobs, and gives one place to manage drivers and permissions.
+
+[pause 1]
+
+Part four. Mail servers and web servers.
+
+A mail server stores users' mailboxes, and sends and receives email. Mail servers pass messages to each other with SMTP, on port twenty five. Users read their mail with IMAP, or POP3, or in a web browser. Many companies no longer run their own mail server. They use a cloud service, like Microsoft 365, or Google Workspace. But the role is the same.
+
+A web server hosts websites and web applications. It answers requests from browsers, with HTTP on port eighty, and HTTPS on port four four three. For HTTPS, the web server needs a certificate, which proves its identity to visitors. If the certificate has expired, or doesn't match the site's name, browsers show a warning. Web servers aren't just for public websites. Many companies run an intranet, an internal website for staff. Common web server software includes Apache, nginx, and Microsoft IIS.
+
+Recap of part four. Mail servers hold mailboxes, and exchange email with SMTP, while users read it with IMAP or POP3. Web servers host websites and web apps, over HTTP and HTTPS, and need a certificate for HTTPS.
+
+[pause 1]
+
+Part five. Database servers, and AAA servers.
+
+A database server stores structured data in tables. Customer records, orders, inventory, and payroll. Applications send it queries, often in a language called SQL, to read and update the data. Users rarely talk to a database server directly. A web application, or business software, talks to it for them. A common design is a web server at the front, and a database server behind it.
+
+Because databases hold a company's most valuable data, a database server should never be reachable straight from the internet. Only the applications that need it should get through.
+
+Now, AAA. That's authentication, authorization, and accounting. Authentication asks, who are you? It checks the username and password, or other factors. Authorization asks, what are you allowed to do? For example, the help desk may log in to a switch and view its settings, while only network administrators may change them. And accounting records what you did. When you logged in, for how long, and what you used.
+
+An AAA server does all three, centrally. Say an employee connects to the company VPN, or to the office Wi-Fi, with their own work login. The VPN server, or the access point, doesn't keep its own list of users. It asks the AAA server. The AAA server checks the login, says what access the user gets, and logs the session. The protocols behind this, like RADIUS and TACACS+, are Core 2 topics.
+
+Recap of part five. A database server stores structured data, and applications query it. Keep it away from the internet. An AAA server centralizes authentication, who you are, authorization, what you may do, and accounting, what you did.
+
+[pause 1]
+
+Part six. Syslog and NTP.
+
+Every router, switch, firewall, and server writes log messages. Logins, errors, warnings, and changes. Syslog is a standard way to send those messages over the network. And a syslog server collects them, from every device, in one place.
+
+Why bother? Logs kept on a device can be lost when it restarts, or deleted by an attacker. With a syslog server, you can search everything at once, keep logs for months, and get alerts. Each syslog message carries a severity level, from zero, which is an emergency, down to seven, which is debugging detail. Windows keeps its own logs, which you read in Event Viewer, and they can be forwarded to a central server too. Large organizations also feed their logs into a SIEM, a security information and event management system, which looks for attacks across all of them.
+
+Finally, NTP, the network time protocol. An NTP server keeps the clocks of every device in sync, usually to within a few milliseconds. NTP uses UDP port one twenty three, though that port isn't on the exam list.
+
+Accurate time matters more than you'd think. When you compare logs from ten devices, the times must line up, or you can't tell what happened first. Certificates are only valid between two dates, so a wrong clock can make secure websites fail. And Windows domain logins use a protocol called Kerberos, which fails when a computer's clock is more than five minutes off. So a sudden wave of login failures can be a time problem.
+
+Recap of part six. A syslog server collects logs from every device in one place, with severity levels from zero to seven. An NTP server keeps every clock in sync. Logs, certificates, and domain logins all depend on it.
+
+[pause 1]
+
+And now, quiz time. Five questions, in the style of the exam. After each question, I'll pause for a few seconds, so you can answer. Then I'll give you the answer. If you need more time, just pause the episode.
+
+Question one. A network administrator wants every router, switch, and firewall to send its log messages to one place, so they can be searched together, and kept after a device restarts. Which server should be set up?
+
+[pause 8]
+
+The answer. A syslog server, which collects log messages from every device in one place.
+
+Question two. Several users suddenly can't log in to the Windows domain. Their computers' clocks are about ten minutes behind the domain controller. Which server role should keep this from happening?
+
+[pause 8]
+
+The answer. An NTP server, to keep every clock in sync. Domain logins use Kerberos, which fails when clocks are more than five minutes apart.
+
+Question three. A company wants employees to log in to the VPN and the office Wi-Fi with their usual work accounts. The security team also wants a record of who connected, when, and for how long. Which server role meets these needs?
+
+[pause 8]
+
+The answer. An AAA server, for authentication, authorization, and accounting. The accounting part keeps the record of each session.
+
+Question four. In a small office, every computer's IP address is typed in by hand. When new computers are added, two devices sometimes end up with the same address. Which server role solves this?
+
+[pause 8]
+
+The answer. A DHCP server, which hands out unique addresses, and the other network settings, automatically.
+
+Question five. Staff email spreadsheets back and forth, and keep copies on their own computers. Nobody knows which version is current, and nothing is backed up. Which server role should the company add?
+
+[pause 8]
+
+The answer. A file server, with shared folders. One copy of each file, permissions on each folder, and one place to back up.
+
+That's the quiz. If you missed any, replay that part of the episode. Repetition is how this sticks.
+
+One last recap of the whole episode. DNS servers turn names into addresses. DHCP servers hand out IP settings, in four steps, DORA. File servers keep shared files in one place, and print servers queue print jobs. Mail servers exchange email with SMTP, and web servers answer over HTTP and HTTPS. Database servers hold structured data, behind the applications that use it. AAA servers handle authentication, authorization, and accounting. Syslog servers collect logs from every device. And NTP servers keep every clock in sync.
+
+Next time, more devices on the network. Spam gateways, all in one security appliances, load balancers, proxy servers, industrial control systems, and the internet of things.
+
+Thanks for listening, and good luck with your studies. See you in the next episode.

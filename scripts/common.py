@@ -5,14 +5,18 @@ Both make_audio.py and build_site.py import this file, so the rules for
 
 An episode script (episodes/<name>.txt) looks like this:
 
-    title: The OSI Model
-    description: A spoken walkthrough of the seven layers.
-    date: 2026-11-27
+    title: TCP and UDP Ports and Protocols
+    description: The fourteen port numbers to memorize for the exam.
+    date: 2026-12-01
     ---
     Hello, and welcome...
 
 Everything above the "---" line is the header. Everything below it is
 what the voice reads out loud.
+
+The exam and domain come from curriculum.md, by episode number, so the
+feed title becomes "Core 1 · Networking · 004 TCP and UDP Ports and
+Protocols" without the script having to say so.
 """
 
 from __future__ import annotations
@@ -27,6 +31,7 @@ from pathlib import Path
 # The repository root is the folder above scripts/.
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG_FILE = ROOT / "podcast.toml"
+CURRICULUM_FILE = ROOT / "curriculum.md"
 EPISODES_DIR = ROOT / "episodes"
 AUDIO_DIR = ROOT / "audio"
 VOICES_DIR = ROOT / "voices"
@@ -43,12 +48,26 @@ class EpisodeError(Exception):
 
 @dataclass
 class Episode:
-    slug: str            # file name without .txt, e.g. "001-osi-model"
+    slug: str            # file name without .txt, e.g. "004-ports-and-protocols"
     script_path: Path
-    title: str
+    title: str           # from the script header, e.g. "TCP and UDP Ports"
     description: str
     published: dt.datetime  # timezone-aware (UTC if no time zone given)
     body: str            # the text to be spoken
+    exam: str = ""       # from curriculum.md, e.g. "Core 1" ("" if not listed)
+    domain: str = ""     # from curriculum.md, e.g. "Networking"
+
+    @property
+    def number(self) -> str:
+        """The digits the file name starts with, e.g. "004" ("" if none)."""
+        match = re.match(r"\d+", self.slug)
+        return match.group() if match else ""
+
+    @property
+    def full_title(self) -> str:
+        """The title shown in podcast apps: "Core 1 · Networking · 004 Title"."""
+        start = " ".join(p for p in (self.number, self.title) if p)
+        return " · ".join(p for p in (self.exam, self.domain, start) if p)
 
     @property
     def mp3_path(self) -> Path:
@@ -122,14 +141,43 @@ def parse_episode(path: Path) -> Episode:
     )
 
 
+def load_sections() -> dict[str, tuple[str, str]]:
+    """Read curriculum.md: episode number -> (exam, domain).
+
+    A "## Core 1 (220-1201)" heading starts an exam and a "### Networking
+    (23%)" heading a domain; the part in brackets is dropped. Each
+    "- [ ] 004 ..." or "- [x] 004 ..." line under them is an episode.
+    """
+    sections: dict[str, tuple[str, str]] = {}
+    if not CURRICULUM_FILE.exists():
+        return sections
+    exam = domain = ""
+    for line in CURRICULUM_FILE.read_text(encoding="utf-8").splitlines():
+        heading = re.match(r"(#{2,3})\s+(.*?)\s*(?:\(.*\))?\s*$", line)
+        if heading:
+            if heading.group(1) == "##":
+                exam, domain = heading.group(2), ""
+            else:
+                domain = heading.group(2)
+            continue
+        item = re.match(r"\s*[-*]\s+\[[ xX]\]\s+(\d+)\b", line)
+        if item and exam:
+            sections[item.group(1)] = (exam, domain)
+    return sections
+
+
 def load_episodes() -> list[Episode]:
     """All episodes, newest first. Exits with a clear message on errors."""
     episodes, problems = [], []
+    sections = load_sections()
     for path in sorted(EPISODES_DIR.glob("*.txt")):
         try:
-            episodes.append(parse_episode(path))
+            episode = parse_episode(path)
         except EpisodeError as e:
             problems.append(str(e))
+            continue
+        episode.exam, episode.domain = sections.get(episode.number, ("", ""))
+        episodes.append(episode)
     if problems:
         for p in problems:
             print(f"ERROR: {p}", file=sys.stderr)
@@ -185,4 +233,15 @@ def apply_pronunciations(text: str, pronounce: dict[str, str]) -> str:
     pattern = re.compile(
         r"(?<![\w/.+-])(" + "|".join(map(re.escape, words)) + r")(?![\w/+-]|\.\w)"
     )
-    return pattern.sub(lambda m: pronounce[m.group(1)], text)
+
+    def replace(match: re.Match) -> str:
+        spoken = pronounce[match.group(1)]
+        # Piper ends a sentence at "." only if the next word has a capital,
+        # so a replacement that starts a sentence ("A records" -> "eh
+        # records") gets one. Otherwise the two sentences run together.
+        before = text[: match.start()].rstrip()
+        if not before or before[-1] in ".!?":
+            spoken = spoken[:1].upper() + spoken[1:]
+        return spoken
+
+    return pattern.sub(replace, text)

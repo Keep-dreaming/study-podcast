@@ -1,0 +1,187 @@
+title: TCP and UDP Ports and Protocols
+description: A 15-minute listening guide for CompTIA A+ Core 1 (220-1201), objective 2.1. What a port number is; TCP versus UDP, connection-oriented and connectionless; and the fourteen entries on the exam's port list, from FTP on 20 and 21 to RDP on 3389, grouped by job, with memory hooks and secure versus clear-text pairs. Ends with a 5-question spoken quiz with exam-style scenarios, and a rapid round to call out the ports yourself.
+date: 2026-12-01 12:04
+---
+Hello, and welcome back to Study Podcast. This is the third episode in our CompTIA A+ series, for the Core 1 exam.
+
+Today we start a new domain. Networking. It's worth twenty three percent of the Core 1 exam, so it's a big one. And we begin with the topic that's pure memory work. Ports and protocols.
+
+The list is short. Fourteen entries. Learn them once, and they're easy points on exam day.
+
+Here's the plan. First, what a port is. Second, TCP and UDP. Then the ports themselves, in four groups. Remote access and file transfer. Email. Network services, like DNS and DHCP. And the web, and Windows file sharing. Then a five question quiz, and a rapid round, where you call out the ports yourself.
+
+You don't need to take notes. Just listen. Every section ends with a short recap.
+
+[pause 1]
+
+Part one. What a port is.
+
+Every device on a network has an IP address, which gets data to the right device. But one server might host a website, receive email, and accept remote logins, all at the same time. So when data arrives, which program is it for?
+
+That's the job of the port number. Think of an office building. The IP address is the street address of the building. The port number is the office number inside it.
+
+Port numbers run from zero to sixty five thousand, five hundred and thirty five. The ones from zero to ten twenty three are the well known ports, reserved for common services. All but one of the ports on the exam list are well known ports.
+
+The server listens on its well known port. Your computer connects to it from a random, high numbered port, and the answer comes back to that port.
+
+Why care? Because firewalls allow or block traffic by port number. If email stops after a firewall change, the email ports tell you which rule to check.
+
+Recap of part one. The IP address finds the device. The port number finds the program, or service, on that device. Servers listen on well known ports, from zero to ten twenty three. And firewalls filter traffic by port.
+
+[pause 1]
+
+Part two. TCP and UDP.
+
+Ports belong to one of two transport protocols. TCP, or UDP. A few services use both.
+
+TCP stands for transmission control protocol. TCP is connection oriented. Before any data is sent, the two devices set up a connection. This is called the three way handshake. The client sends a SYN, short for synchronize. The server answers with a SYN-ACK, which means synchronize, acknowledge. And the client replies with an ACK. Now the connection is open.
+
+Then TCP numbers every piece of data. The receiver acknowledges what arrived, anything lost is sent again, and everything is put back in order. So TCP is reliable. The price is extra overhead, and a little delay. Think of it as a phone call, where you check the other person is there before you start talking.
+
+UDP stands for user datagram protocol. UDP is connectionless. No handshake, and no acknowledgments. It just sends the data, and nothing is resent. Think of postcards dropped in a mailbox.
+
+That sounds worse, but it's faster. UDP is the choice when speed matters more than perfection, like live video, voice calls, and games. A lost piece of a voice call is better skipped than played late. UDP also suits small, quick questions and answers, like a DNS lookup.
+
+The exam names four examples. Two connectionless protocols, which use UDP. DHCP, which hands out IP addresses. And TFTP, the trivial file transfer protocol, a bare bones file transfer with no login, used on local networks. TFTP isn't on the port list, so just know that it's connectionless.
+
+And two connection oriented protocols, which use TCP. HTTPS, for secure websites. And SSH, for secure remote logins.
+
+Recap of part two. TCP is connection oriented. It starts with a three way handshake, SYN, SYN-ACK, ACK, and it's reliable, because it resends lost data. UDP is connectionless. It's fast and light, with no guarantees. The connectionless examples are DHCP and TFTP. The connection oriented examples are HTTPS and SSH.
+
+[pause 1]
+
+Part three. Remote access and file transfer.
+
+The first four ports on the list are in a row. Twenty, twenty one, twenty two, and twenty three.
+
+FTP, the file transfer protocol, uses ports twenty and twenty one, over TCP. Port twenty one is for logging in and sending commands. Port twenty carries the files. FTP has one big problem. It sends everything in clear text, including the password.
+
+SSH, secure shell, is port twenty two, over TCP. SSH gives you an encrypted command line on a remote device, like a Linux server, a router, or a switch. SSH can also carry encrypted file transfers, called SFTP. So SFTP replaces FTP, and runs on port twenty two.
+
+Telnet is port twenty three. It's the old way to get a remote command line, with nothing encrypted. So the rule is simple. Replace Telnet with SSH. Twenty two is secure. Twenty three is its insecure old neighbor.
+
+The odd one out is RDP, the remote desktop protocol, on port thirty three eighty nine. RDP is Microsoft's protocol for seeing and controlling the desktop of a remote Windows computer. It mainly uses TCP, and can use UDP as well. It's the only port on the list above ten twenty three. Attackers scan the internet for it, so never leave it open to the internet. Connect through a VPN first.
+
+Recap of part three. FTP is twenty and twenty one, and it's clear text. SSH is twenty two, and it's encrypted. SFTP runs over SSH. Telnet is twenty three, and it's clear text, so replace it with SSH. And RDP, for remote Windows desktops, is thirty three eighty nine.
+
+[pause 1]
+
+Part four. Email.
+
+SMTP, the simple mail transfer protocol, sends mail. It's port twenty five, over TCP. It moves mail from your email app to your mail server, and between mail servers. A memory hook. The S in SMTP is for send. Email apps often send on other, encrypted ports today, but for the exam, SMTP is twenty five.
+
+Two protocols receive mail. POP3 and IMAP.
+
+POP3 is the post office protocol, version three. It's port one ten. POP3 downloads messages to one device, and usually deletes them from the server. That's a problem for someone with a phone and a laptop. Read a message on the phone, and the laptop never sees it.
+
+IMAP is the internet message access protocol. It's port one forty three. IMAP keeps the mail on the server, and syncs it to every device, folders and read status included. That's the right choice for almost everyone today.
+
+A memory trick for IMAP. One four three. The words I love you have one letter, then four, then three. And you'll love IMAP, because it keeps your devices in sync.
+
+Recap of part four. SMTP sends mail, on port twenty five. POP3, on port one ten, downloads mail to one device. IMAP, on port one forty three, keeps mail on the server, and syncs every device.
+
+[pause 1]
+
+Part five. Network services. DNS, DHCP, and LDAP.
+
+DNS, the domain name system, is port fifty three. DNS turns names, like example dot com, into IP addresses. It uses UDP for most lookups, because they're small and quick, and TCP for large answers, and when DNS servers copy whole zones to each other. So the answer is both. TCP and UDP, port fifty three.
+
+A classic symptom. A user can reach a website by its IP address, but not by its name. That points straight at DNS.
+
+DHCP, the dynamic host configuration protocol, uses ports sixty seven and sixty eight, over UDP. DHCP gives devices their network settings automatically. An IP address, a subnet mask, a default gateway, and DNS servers. The server listens on port sixty seven, and the client uses sixty eight.
+
+Why UDP? Because a device that has just joined has no IP address yet, so it can't set up a TCP connection. It sends a broadcast to the whole local network, and the DHCP server answers.
+
+LDAP, the lightweight directory access protocol, is port three eighty nine. A directory is a database of an organization's users, groups, and computers, like Microsoft's Active Directory. Applications use LDAP to look things up in it, or to check a login against it.
+
+Recap of part five. DNS is port fifty three, on both UDP and TCP, and it turns names into addresses. DHCP is sixty seven and sixty eight, over UDP. The server is sixty seven, the client sixty eight. And LDAP, for directory lookups, is three eighty nine.
+
+[pause 1]
+
+Part six. The web, and Windows file sharing.
+
+HTTP, the hypertext transfer protocol, is port eighty. It carries web pages in clear text.
+
+HTTPS is port four four three. It's HTTP inside an encrypted TLS connection, the padlock in your browser. Eighty is clear text, four four three is encrypted. The same pattern as Telnet and SSH.
+
+Now, Windows file sharing. There are two generations.
+
+The old one is NetBIOS, on ports one thirty seven through one thirty nine. It handles computer names and older file sharing. It runs over TCP/IP, so you'll also see it called NetBT. NetBIOS is legacy, and many networks turn it off today.
+
+The current one is SMB, server message block, on port four four five, over TCP. SMB is how Windows shares files and printers, like shared folders and mapped drives. You'll see it listed together with CIFS, the common internet file system, which is simply an old version of SMB.
+
+Port four four five should never be open to the internet. In twenty seventeen, the WannaCry ransomware spread around the world through SMB.
+
+Recap of part six. HTTP is port eighty, in clear text. HTTPS is four four three, and encrypted. NetBIOS, the legacy Windows naming and sharing, is one thirty seven to one thirty nine. And SMB, also listed as CIFS, is four four five.
+
+[pause 1]
+
+And now, quiz time. Five questions, in the style of the exam. After each question, I'll pause for a few seconds, so you can answer. Then I'll give you the answer. If you need more time, just pause the episode.
+
+Question one. After a firewall change, users can open websites by typing an IP address, but not by typing a name, like example dot com. Which port was most likely blocked?
+
+[pause 8]
+
+The answer. Port fifty three, for DNS. Names can't be looked up, but IP addresses still work.
+
+Question two. A network administrator must manage a switch's command line from another building. Company policy says passwords may never cross the network in clear text. Which protocol and port should the administrator use, and which one should be disabled?
+
+[pause 8]
+
+The answer. Use SSH, on port twenty two. Disable Telnet, on port twenty three, because it sends everything, including passwords, in clear text.
+
+Question three. A user reads email on a phone, a tablet, and a laptop. Messages read on the phone never show up on the laptop. Which protocol is the account most likely using, and which protocol should it use instead?
+
+[pause 8]
+
+The answer. POP3, on port one ten, which downloads mail to one device and removes it from the server. Switch to IMAP, on port one forty three, which syncs every device.
+
+Question four. A new laptop joins the office network and gets its IP address automatically. Which protocol does this, on which ports, and does it use TCP or UDP?
+
+[pause 8]
+
+The answer. DHCP, on ports sixty seven and sixty eight, over UDP. It's connectionless, because the laptop has no IP address yet, so it broadcasts its request.
+
+Question five. A help desk technician needs to see and control a user's Windows desktop in another office. Which port must the firewall between them allow?
+
+[pause 8]
+
+The answer. Port thirty three eighty nine, for RDP, the remote desktop protocol.
+
+That's the quiz. If you missed any, replay that part of the episode. Repetition is how this sticks.
+
+One last recap of the whole episode, as a rapid round. I'll say a port number. Try to name the protocol before I do.
+
+Twenty two. [pause 3] SSH, secure shell.
+
+Four four three. [pause 3] HTTPS.
+
+Fifty three. [pause 3] DNS.
+
+Twenty five. [pause 3] SMTP, for sending mail.
+
+Thirty three eighty nine. [pause 3] RDP, remote desktop.
+
+One forty three. [pause 3] IMAP.
+
+Twenty and twenty one. [pause 3] FTP.
+
+Four four five. [pause 3] SMB, also listed as CIFS.
+
+One ten. [pause 3] POP3.
+
+Sixty seven and sixty eight. [pause 3] DHCP.
+
+Twenty three. [pause 3] Telnet.
+
+Three eighty nine. [pause 3] LDAP.
+
+Eighty. [pause 3] HTTP.
+
+One thirty seven through one thirty nine. [pause 3] NetBIOS.
+
+If any of those slipped past you, play the rapid round again tomorrow. A few rounds over a few days, and they'll stick.
+
+Next time, wireless networking. The 802.11 standards, the two point four, five, and six gigahertz bands, and how to choose channels.
+
+Thanks for listening, and good luck with your studies. See you in the next episode.

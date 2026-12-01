@@ -1,0 +1,155 @@
+title: Wireless Networking: Wi-Fi Standards, Bands and Channels
+description: A 15-minute listening guide for CompTIA A+ Core 1 (220-1201), objective 2.2. The 2.4, 5 and 6 GHz bands; channels, channel width, the non-overlapping channels 1, 6 and 11, and regulations; 802.11a, b, g, n, ac and ax, with Wi-Fi 6E and a look at Wi-Fi 7; long-range fixed wireless; and Bluetooth, NFC and RFID. Ends with a 5-question spoken quiz with exam-style scenarios.
+date: 2026-12-01 12:05
+---
+Hello, and welcome back to Study Podcast. This is the fourth episode in our CompTIA A+ series, for the Core 1 exam.
+
+Last time, we memorized ports and protocols. Today, we cut the cables. This episode is all about wireless networking.
+
+Here's the plan. First, the three Wi-Fi frequency bands. Second, channels, and the rules that govern them. Third, the early 802.11 standards. Fourth, the newer ones, from Wi-Fi 5 to Wi-Fi 6E, with a look at Wi-Fi 7. Fifth, long range fixed wireless. Sixth, Bluetooth, RFID, and NFC. And finally, a five question quiz.
+
+You don't need to take notes. Just listen. Every section ends with a short recap.
+
+[pause 1]
+
+Part one. The frequency bands.
+
+Wi-Fi uses radio waves in three bands. Two point four gigahertz. Five gigahertz. And six gigahertz.
+
+One rule explains most exam questions about bands. Lower frequencies travel farther, and pass through walls and floors better. Higher frequencies carry more data, but over a shorter range.
+
+The two point four gigahertz band has the best range. But it's slow, and crowded. Your neighbors' networks use it, and so do Bluetooth devices and cordless phones. Even microwave ovens leak noise into it. So it suffers the most interference.
+
+The five gigahertz band is faster, with many more channels, and much less interference. The trade off is range. Five gigahertz fades faster, especially through walls.
+
+The six gigahertz band is the newest. It's wide open, because only new devices can use it. It's the fastest, with the shortest range of the three.
+
+A typical scenario. A user's laptop drops the five gigahertz network in a far bedroom, but still sees the two point four gigahertz one. That's expected. Lower frequencies reach farther.
+
+Recap of part one. Wi-Fi uses two point four, five, and six gigahertz. Lower frequency means better range, and better wall penetration. Higher frequency means more speed, and less interference. Two point four is the most crowded. Six is the newest, and the cleanest.
+
+[pause 1]
+
+Part two. Channels, and regulations.
+
+Each band is divided into channels. Think of the lanes on a highway. Access points on different channels stay out of each other's way. Access points on the same, or overlapping, channels share the airtime, and everything slows down.
+
+In the two point four gigahertz band, there are eleven channels in the United States, and thirteen in much of the world. But each channel is about twenty megahertz wide, and the channels are only five megahertz apart. So they overlap. Only three channels don't overlap at all. Channels one, six, and eleven.
+
+That's a classic exam fact. If you set up several access points on two point four gigahertz, use channels one, six, and eleven. Put one on channel three, and it overlaps with both one and six.
+
+The five gigahertz band has many more channels, and they don't overlap. The next idea is channel width. Access points can bond neighboring channels into one wider channel. Forty, eighty, or even one hundred sixty megahertz wide. A wider channel carries more data. But you get fewer separate channels to choose from, so in a busy building, wide channels can mean more interference.
+
+Now, regulations. Radio spectrum is controlled by each country's government. In the United States, that's the FCC, the Federal Communications Commission. The regulator decides which channels may be used, and the maximum transmit power. That's why the channel list differs from country to country, and why you should set the correct country on an access point.
+
+Some five gigahertz channels are also used by weather radar. On those channels, an access point must listen for radar, and move to another channel if it hears any. That feature is called dynamic frequency selection, or DFS.
+
+Recap of part two. Channels are like highway lanes. On two point four gigahertz, the only non overlapping channels are one, six, and eleven. Wider channels, like eighty or one hundred sixty megahertz, are faster, but leave fewer channels to choose from. And each country's regulator sets the allowed channels and power.
+
+[pause 1]
+
+Part three. The early 802.11 standards.
+
+Wi-Fi is defined by a family of standards called IEEE 802.11. Each version gets a letter, or two, after the name. Let's go in order.
+
+802.11a came out in nineteen ninety nine. It used the five gigahertz band, at up to fifty four megabits per second.
+
+802.11b came out the same year. It used two point four gigahertz, at only eleven megabits per second. But it was cheaper, and it's the one that took off.
+
+802.11g arrived in two thousand three. It stayed on two point four gigahertz, but raised the speed to fifty four megabits per second. And it was backward compatible with 802.11b.
+
+Here's a memory trick. 802.11a came first, but it's the odd one out. It's the old standard on five gigahertz. 802.11b and g both live on two point four.
+
+Then came 802.11n, in two thousand nine, later renamed Wi-Fi 4. It was the first standard to work on both bands, two point four and five gigahertz. It introduced MIMO, which stands for multiple input, multiple output. It uses several antennas at once, sending several streams of data side by side. 802.11n reached up to six hundred megabits per second.
+
+One note on all these speeds. They're theoretical maximums. Real speeds are much lower, because of distance, walls, interference, and other devices sharing the channel.
+
+Recap of part three. 802.11a is five gigahertz, at fifty four megabits. 802.11b is two point four, at eleven megabits. 802.11g is two point four, at fifty four megabits. And 802.11n, or Wi-Fi 4, works on both bands, and introduced MIMO, with up to six hundred megabits.
+
+[pause 1]
+
+Part four. Wi-Fi 5, 6, 6E, and 7.
+
+In twenty eighteen, the Wi-Fi Alliance started using simple generation numbers. You'll see both names, so learn the pairs.
+
+802.11ac is Wi-Fi 5. It works on the five gigahertz band only. It brought wider channels, up to one hundred sixty megahertz, and speeds of several gigabits per second. It also brought multi user MIMO, or MU-MIMO, which lets the access point send to several devices at the same time.
+
+802.11ax is Wi-Fi 6. It works on both two point four and five gigahertz. Its focus is efficiency in crowded places, like offices, stadiums, and apartment buildings. A feature called OFDMA splits each channel into smaller pieces, so the access point can serve many devices in a single transmission. Wi-Fi 6 also saves battery, by letting devices sleep until their scheduled time to talk. Its theoretical top speed is about nine and a half gigabits per second.
+
+Wi-Fi 6E is Wi-Fi 6, extended into the six gigahertz band. That's what the E stands for. Here's the exam trap. To use six gigahertz, both ends must support it. A Wi-Fi 6E laptop with a plain Wi-Fi 6 router will connect on five or two point four gigahertz. Also, six gigahertz networks require WPA3 security, which we'll meet in Core 2.
+
+As a bonus, Wi-Fi 7 is 802.11be. It uses all three bands, channels up to three hundred twenty megahertz wide, and a feature called multi link operation, where a device uses more than one band at the same time. It isn't named in the exam objectives, so just know it's the newest generation.
+
+The good news. Wi-Fi is backward compatible. A new Wi-Fi 6 router still serves an old 802.11g printer, on the two point four gigahertz band. So if an old device only speaks 802.11g, keep the two point four gigahertz band turned on.
+
+Recap of part four. Wi-Fi 5 is 802.11ac, five gigahertz only, with MU-MIMO. Wi-Fi 6 is 802.11ax, on two point four and five, built for crowded places, with OFDMA. Wi-Fi 6E adds the six gigahertz band, and both ends must support it. And Wi-Fi 7, 802.11be, is the newest, on all three bands.
+
+[pause 1]
+
+Part five. Long range fixed wireless.
+
+Long range fixed wireless links two fixed points, often kilometers apart. It can connect two buildings on a campus, without digging a trench for a cable. Or it can bring internet access to rural homes, from a tower to an antenna on the roof.
+
+These links use directional antennas, which focus the signal in one direction, like a flashlight instead of a light bulb. They usually need a clear line of sight between the two ends.
+
+The exam compares licensed and unlicensed frequencies. Licensed means the operator pays the regulator for the right to use a frequency in an area. Nobody else may use it there, so there's little interference. Unlicensed means using public bands, like five gigahertz, that anyone may use without a license. That's cheaper and quicker to set up, but other users can cause interference.
+
+Power is regulated too. Each band has a maximum transmit power. A directional antenna concentrates the energy in one direction, so installers may have to turn the transmit power down, to stay within the legal limit.
+
+Recap of part five. Long range fixed wireless connects fixed points, like two buildings, or a rural home and a tower, with directional antennas. Licensed frequencies are exclusive, with little interference. Unlicensed ones are free to use, but shared. And transmit power is limited by regulation.
+
+[pause 1]
+
+Part six. Bluetooth, RFID, and NFC.
+
+We met Bluetooth and NFC in the mobile devices episodes. Here's how they fit into wireless networking.
+
+Bluetooth works in the two point four gigahertz band, and creates a personal area network, usually up to about ten meters. It hops rapidly between frequencies, which helps it share the band with Wi-Fi. But many Bluetooth devices together can still slow down a two point four gigahertz Wi-Fi network.
+
+RFID stands for radio frequency identification. An RFID tag is a small chip with an antenna. Most tags are passive, with no battery. The reader's radio signal powers the tag just long enough for it to send back its ID. RFID tracks inventory in warehouses, and it's in toll tags, pet microchips, and many access badges. It works from a few centimeters to several meters. Active tags, with their own battery, reach farther.
+
+NFC, near field communication, is built on RFID technology. The difference is that NFC works only over a few centimeters, and it's two way. Both devices can send and receive. That's why phones use it for contactless payments, and for pairing.
+
+Recap of part six. Bluetooth uses two point four gigahertz, for short range personal area networks. RFID tags, usually passive, with no battery, are read for tracking, tolls, and badges. NFC is based on RFID, works over a few centimeters, and is two way.
+
+[pause 1]
+
+And now, quiz time. Five questions, in the style of the exam. After each question, I'll pause for a few seconds, so you can answer. Then I'll give you the answer. If you need more time, just pause the episode.
+
+Question one. A technician is installing three access points in a small office, all on the two point four gigahertz band. Which channels should they use, so the access points don't interfere with each other?
+
+[pause 8]
+
+The answer. Channels one, six, and eleven. They're the only non overlapping channels in the two point four gigahertz band.
+
+Question two. A user's laptop connects fine to the five gigahertz network in the living room. In a bedroom at the far end of the house, the five gigahertz network disappears, but the two point four gigahertz network still shows up. Why?
+
+[pause 8]
+
+The answer. Lower frequencies have a longer range, and pass through walls better. Two point four gigahertz reaches farther than five gigahertz.
+
+Question three. A user buys a new laptop that supports Wi-Fi 6E, hoping to use the six gigahertz band. Their router supports Wi-Fi 6. Will the laptop connect at six gigahertz?
+
+[pause 8]
+
+The answer. No. Both the router and the laptop must support Wi-Fi 6E to use six gigahertz. The laptop will connect at five or two point four gigahertz. For six gigahertz, upgrade the router to Wi-Fi 6E, or Wi-Fi 7.
+
+Question four. A company replaces its old router with a new Wi-Fi 6 model, and turns off the two point four gigahertz band to reduce interference. Now an old label printer, which only supports 802.11g, can't connect. Why, and what's the fix?
+
+[pause 8]
+
+The answer. 802.11g only works on two point four gigahertz. Turn the two point four gigahertz band back on, or replace the printer.
+
+Question five. A warehouse wants to track pallets automatically as they pass through the loading dock doors, without scanning each one by hand. The tags must be cheap, and need no battery. Which technology fits best?
+
+[pause 8]
+
+The answer. RFID, with passive tags. A reader at the door powers each tag, and reads its ID as it passes. NFC wouldn't work, because it needs the tag within a few centimeters.
+
+That's the quiz. If you missed any, replay that part of the episode. Repetition is how this sticks.
+
+One last recap of the whole episode. Wi-Fi uses two point four, five, and six gigahertz. Lower frequencies go farther, and higher ones go faster. On two point four gigahertz, use channels one, six, and eleven. 802.11a is five gigahertz, b and g are two point four, and n works on both. Wi-Fi 5 is 802.11ac, Wi-Fi 6 is 802.11ax, and Wi-Fi 6E adds six gigahertz, if both ends support it. Long range fixed wireless links distant points, on licensed or unlicensed frequencies. And RFID tags need no battery, while NFC works over just a few centimeters.
+
+Next time, server roles. The jobs servers do on a network, from DNS and DHCP to syslog and time servers.
+
+Thanks for listening, and good luck with your studies. See you in the next episode.

@@ -1,4 +1,4 @@
-title: Laptop Hardware: Repairs, Displays and Biometrics (A+ Core 1)
+title: Laptop Hardware: Repairs, Displays and Biometrics
 description: A 15-minute listening guide to laptop hardware for CompTIA A+ Core 1 (220-1201). Replacing memory, storage, the battery and the keyboard; LCD, OLED and backlight types; what's hidden in the display lid; and biometric sign-in. Ends with a 5-question spoken quiz with exam-style scenarios.
 date: 2026-11-27
 ---

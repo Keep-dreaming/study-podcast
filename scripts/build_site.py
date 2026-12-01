@@ -13,6 +13,8 @@ It creates the folder _site/ (never committed; rebuilt on every run):
 
 The feed is built from the scripts in episodes/. An episode is only
 included once its MP3 exists. Deleting a script removes the episode.
+Each title starts with the exam and domain that curriculum.md lists the
+episode's number under (see load_sections() in common.py).
 """
 
 from __future__ import annotations
@@ -90,8 +92,13 @@ def build_feed(config: dict, episodes: list[Episode], base_url: str) -> ET.Eleme
     for ep in episodes:
         mp3_url = f"{base_url}/audio/{quote(ep.mp3_path.name)}"
         item = add(channel, "item")
-        add(item, "title", ep.title)
-        add(item, "description", ep.description or ep.title)
+        # "Core 1 · Networking · 004 Title": exam and domain from curriculum.md.
+        add(item, "title", ep.full_title)
+        add(item, "description", ep.description or ep.full_title)
+        # Exam and domain again, for grouping on the web page. RSS writes a
+        # place in a hierarchy with slashes: "Core 1/Networking".
+        if ep.exam:
+            add(item, "category", "/".join(p for p in (ep.exam, ep.domain) if p))
         add(item, "link", f"{base_url}/#{quote(ep.slug)}")
         # The guid must never change, or apps think it's a new episode.
         add(item, "guid", f"study-podcast:{ep.slug}", isPermaLink="false")
@@ -100,6 +107,8 @@ def build_feed(config: dict, episodes: list[Episode], base_url: str) -> ET.Eleme
         add(item, "enclosure", url=mp3_url,
             length=str(ep.mp3_path.stat().st_size), type="audio/mpeg")
         add(item, f"{{{ITUNES}}}duration", hhmmss(mp3_duration_seconds(ep.mp3_path)))
+        if int(ep.number or 0) > 0:  # orders the web page; apps may show it
+            add(item, f"{{{ITUNES}}}episode", str(int(ep.number)))
         add(item, f"{{{ITUNES}}}episodeType", "full")
         add(item, f"{{{ITUNES}}}explicit", explicit)
 
@@ -124,6 +133,9 @@ def main() -> None:
     for e in all_episodes:
         if not e.has_audio:
             print(f"WARNING: skipping {e.script_path.name}: no MP3 yet", file=sys.stderr)
+        if not e.exam:
+            print(f"WARNING: {e.script_path.name}: number {e.number or '(none)'} isn't "
+                  "in curriculum.md, so it has no exam or domain", file=sys.stderr)
 
     # Start from a clean folder every time.
     if SITE_OUT_DIR.exists():

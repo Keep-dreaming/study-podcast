@@ -125,7 +125,7 @@ def wav_to_mp3(wav_path: Path, mp3_path: Path, episode: Episode, config: dict, r
         "-b:a", audio["bitrate"],    # e.g. 64k
         # ID3 tags, shown by players that read the file directly:
         "-id3v2_version", "3",
-        "-metadata", f"title={episode.title}",
+        "-metadata", f"title={episode.full_title}",
         "-metadata", f"artist={podcast['author']}",
         "-metadata", f"album={podcast['title']}",
         "-metadata", f"date={episode.published.year}",
@@ -137,7 +137,7 @@ def wav_to_mp3(wav_path: Path, mp3_path: Path, episode: Episode, config: dict, r
 
 def generate(episode: Episode, voice, config: dict) -> None:
     started = time.monotonic()
-    print(f"==> {episode.slug}: {episode.title}", flush=True)
+    print(f"==> {episode.slug}: {episode.full_title}", flush=True)
     AUDIO_DIR.mkdir(exist_ok=True)
 
     # Work in a temporary folder and move the MP3 into place only when it
