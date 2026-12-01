@@ -40,13 +40,13 @@ Then TCP numbers every piece of data. The receiver acknowledges what arrived, an
 
 UDP stands for user datagram protocol. UDP is connectionless. No handshake, and no acknowledgments. It just sends the data, and nothing is resent. Think of postcards dropped in a mailbox.
 
-That sounds worse, but it's faster. UDP is the choice when speed matters more than perfection, like live video, voice calls, and games. A lost piece of a voice call is better skipped than played late. UDP also suits small, quick questions and answers, like a DNS lookup.
+That sounds worse, but it's faster. UDP suits live video, voice calls, and games, where a lost piece is better skipped than played late. And it suits quick questions and answers, like a DNS lookup.
 
 The exam names four examples. Two connectionless protocols, which use UDP. DHCP, which hands out IP addresses. And TFTP, the trivial file transfer protocol, a bare bones file transfer with no login, used on local networks. TFTP isn't on the port list, so just know that it's connectionless.
 
 And two connection oriented protocols, which use TCP. HTTPS, for secure websites. And SSH, for secure remote logins.
 
-Recap of part two. TCP is connection oriented. It starts with a three way handshake, SYN, SYN-ACK, ACK, and it's reliable, because it resends lost data. UDP is connectionless. It's fast and light, with no guarantees. The connectionless examples are DHCP and TFTP. The connection oriented examples are HTTPS and SSH.
+Recap of part two. TCP is connection oriented. It starts with a three way handshake, SYN, SYN-ACK, ACK, and resends lost data. UDP is connectionless, fast, and light. Connectionless examples are DHCP and TFTP. Connection oriented examples are HTTPS and SSH.
 
 [pause 1]
 
@@ -60,9 +60,9 @@ SSH, secure shell, is port twenty two, over TCP. SSH gives you an encrypted comm
 
 Telnet is port twenty three. It's the old way to get a remote command line, with nothing encrypted. So the rule is simple. Replace Telnet with SSH. Twenty two is secure. Twenty three is its insecure old neighbor.
 
-The odd one out is RDP, the remote desktop protocol, on port thirty three eighty nine. RDP is Microsoft's protocol for seeing and controlling the desktop of a remote Windows computer. It mainly uses TCP, and can use UDP as well. It's the only port on the list above ten twenty three. Attackers scan the internet for it, so never leave it open to the internet. Connect through a VPN first.
+The odd one out is RDP, the remote desktop protocol, on port thirty three eighty nine. RDP shows and controls the desktop of a remote Windows computer. It mainly uses TCP, and can use UDP too. Attackers scan the internet for it, so never leave it open to the internet. Connect through a VPN first.
 
-Recap of part three. FTP is twenty and twenty one, and it's clear text. SSH is twenty two, and it's encrypted. SFTP runs over SSH. Telnet is twenty three, and it's clear text, so replace it with SSH. And RDP, for remote Windows desktops, is thirty three eighty nine.
+Recap of part three. FTP is twenty and twenty one, in clear text. SSH is twenty two, encrypted, and carries SFTP. Telnet is twenty three, in clear text, so replace it with SSH. And RDP, for remote Windows desktops, is thirty three eighty nine.
 
 [pause 1]
 
@@ -90,7 +90,7 @@ A classic symptom. A user can reach a website by its IP address, but not by its 
 
 DHCP, the dynamic host configuration protocol, uses ports sixty seven and sixty eight, over UDP. DHCP gives devices their network settings automatically. An IP address, a subnet mask, a default gateway, and DNS servers. The server listens on port sixty seven, and the client uses sixty eight.
 
-Why UDP? Because a device that has just joined has no IP address yet, so it can't set up a TCP connection. It sends a broadcast to the whole local network, and the DHCP server answers.
+Why UDP? A device that has just joined has no IP address yet, so it can't open a TCP connection. It sends a broadcast, and the DHCP server answers.
 
 LDAP, the lightweight directory access protocol, is port three eighty nine. A directory is a database of an organization's users, groups, and computers, like Microsoft's Active Directory. Applications use LDAP to look things up in it, or to check a login against it.
 
